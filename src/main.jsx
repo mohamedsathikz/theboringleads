@@ -493,10 +493,12 @@ function App(){
   setEmailStatus({state:"sending",message:"Retrying email delivery…"});
   void deliverScaleEmail(p);
  };
- const nav=h=>{location.hash=h};const quiz=()=>nav("quiz");
- const home=id=>{if(v==="home"){id&&go(id)}else{location.hash="home";id&&setTimeout(()=>go(id,"instant"),0)}};
- const head=html`<header><div class="w"><a class="brand" href="#home" onClick=${()=>v==="home"&&window.scrollTo(0,0)}><${Logo}/><span class="brand-slogan">Getting Leads is Easy & Boring AF</span></a>
- <nav><button class="btn" onClick=${quiz}>LETS FIX YOUR BUSINESS</button><button class="lk" onClick=${()=>home("process")}>Scale in 50 days</button><button class="lk" onClick=${()=>home("scale")}>Let's Scale Together</button></nav></div></header>`;
+ const [menuOpen,setMenuOpen]=useState(false);
+ const nav=h=>{setMenuOpen(false);location.hash=h};const quiz=()=>nav("quiz");
+ const home=id=>{setMenuOpen(false);if(v==="home"){id&&go(id)}else{location.hash="home";id&&setTimeout(()=>go(id,"instant"),0)}};
+ const head=html`<header><div class="w"><a class="brand" href="#home" onClick=${()=>{setMenuOpen(false);v==="home"&&window.scrollTo(0,0)}}><${Logo}/><span class="brand-slogan">Getting Leads is Easy & Boring AF</span></a>
+ <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded=${menuOpen} onClick=${()=>setMenuOpen(o=>!o)}>${menuOpen?"✕":"☰"}</button>
+ <nav class=${menuOpen?"open":""}><button class="btn" onClick=${quiz}>LETS FIX YOUR BUSINESS</button><button class="lk" onClick=${()=>home("process")}>Scale in 50 days</button><button class="lk" onClick=${()=>home("scale")}>Let's Scale Together</button></nav></div></header>`;
  if(v==="quiz")return html`<div>${head}<div class="w"><button class="back" onClick=${()=>home()}>← Back to home</button></div><${Journey} p=${p} up=${up} onFinish=${()=>nav("done")}/><${Footer} home=${home} quiz=${quiz}/></div>`;
  if(v==="done")return html`<div>${head}<${Done} p=${p} onBook=${()=>nav("book")} onQuiz=${quiz}/><${Footer} home=${home} quiz=${quiz}/></div>`;
  if(v==="book")return html`<div>${head}<${Scale} p=${p} up=${up} onSubmitted=${submitScale}/><${Footer} home=${home} quiz=${quiz}/></div>`;
@@ -507,7 +509,7 @@ function App(){
  <p class="sub"><span class="hi hero-sub-line">Burned out on stupid contracts? You can cancel whenever you want. Just 30% of</span><span class="hi hero-sub-line">revenue is enough to grow your personal brand and bring qualified leads.</span></p>
  <div class="youtube-player"><iframe src=${"https://www.youtube-nocookie.com/embed/9gq9Q7ienRA?playsinline=1&rel=0&modestbranding=1&origin="+encodeURIComponent(window.location.origin)} title="The Boring Leads VSL" loading="eager" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen=${true}/></div><button class="btn" onClick=${quiz}>LETS FIX YOUR BUSINESS</button></div></section>
  <section class="light c"><div class="w"><h2>How I Built My Startup From Scratch to Profitable in 90 Days</h2><p class="sub"><span class="hi">Without me being involved all the time.</span></p>
- <div class="youtube-player" style=${{margin:"30px auto",maxWidth:800}}><video src="/startup-assets/levlox-proof-vsl.mp4" poster="/startup-assets/startup-story-thumb.jpg" controls playsInline preload="auto" style=${{display:"block",width:"100%",height:"100%",objectFit:"cover"}}/></div></div></section>
+ <div class="youtube-player" style=${{margin:"30px auto",maxWidth:800}}><video src="https://www.levloxstudent.com/uploads/videos/levloxproofvsl.mp4" poster="/startup-assets/startup-story-thumb.jpg" controls playsInline preload="metadata" style=${{display:"block",width:"100%",height:"100%",objectFit:"cover"}}/></div></div></section>
  <section class="hl c" id="start"><div class="w"><h2>Let me show your biggest constraint on your business</h2><button class="here" type="button" onClick=${quiz}>▼ START HERE</button>
  <p class="sub">Take a 2 min quiz and know your constraint</p><p class="fine" style=${{color:"#2b2b2b",marginTop:18}}>Four questions · One personalized result · Four educational videos</p></div></section>
  <${Process}/>
